@@ -17,7 +17,7 @@
 /* ── Header ── */
 .adminHeader {
   width: 100%;
-  max-width: 960px;
+  max-width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -87,7 +87,7 @@
 /* ── Content Container (Style from About Page) ── */
 .contentContainer {
   width: 100%;
-  max-width: 960px;
+  max-width: 1400px;
   background: #ffffff;
   border-radius: 24px;
   padding: 50px 40px;
@@ -129,11 +129,11 @@
 .titleWrapper::before { transform: rotate(-3deg); }
 .titleWrapper::after { transform: rotate(3deg); }
 
-/* ── Grid ── */
+/* ── Grid (RESPONSIVE - Auto fit columns) ── */
 .gridContainer {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 40px 60px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
 }
 
 /* ── Card ── */
@@ -163,7 +163,7 @@
 /* ── Slideshow ── */
 .imageWrapper {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
   border-radius: 14px;
   overflow: hidden;
   background: #f5f3ff;
@@ -408,6 +408,26 @@
 }
 
 /* ── Responsive ── */
+@media (max-width: 1200px) {
+  .gridContainer {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+  }
+  .contentContainer {
+    padding: 40px 30px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .gridContainer {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .contentContainer {
+    padding: 35px 25px;
+  }
+}
+
 @media (max-width: 768px) {
   .gridContainer {
     grid-template-columns: 1fr;
