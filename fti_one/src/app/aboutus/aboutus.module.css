@@ -465,12 +465,11 @@
   text-transform: uppercase;
 }
 
-/* ── Member grid (RESPONSIVE FIX) ── */
+/* ── Member grid ── */
 .memberGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   gap: 14px;
-  width: 100%;
 }
 
 /* ── Member card ── */
@@ -878,51 +877,22 @@
   text-align: justify;
 }
 
-/* ── RESPONSIVE ── */
-
-@media (max-width: 1200px) {
-  .memberGrid {
-    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-  }
-}
-
-@media (max-width: 800px) {
-  .memberGrid {
-    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-    gap: 10px;
-  }
-  .divisionsGrid { grid-template-columns: 1fr; }
-}
-
 @media (max-width: 600px) {
-  .card { padding: 28px 20px 40px; }
-  .mainTitle { font-size: 20px; }
-  .aboutBlock { flex-direction: column; align-items: center; }
-  .aboutText { text-align: left; }
-  .tabBtn { padding: 8px 14px; font-size: 12px; }
-  .memberGrid { 
-    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-    gap: 8px;
-  }
   .mascotBlock {
     flex-direction: column;
     align-items: center;
     text-align: center;
   }
   .mascotDesc { text-align: left; }
-  .groupPhotoActions { flex-direction: column; gap: 6px; }
 }
-
-@media (max-width: 400px) {
-  .memberGrid { 
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-  }
-  .mainTitle {
-    font-size: 18px;
-  }
-  .tabBtn { 
-    padding: 6px 12px; 
-    font-size: 11px;
-  }
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .card { padding: 28px 20px 40px; }
+  .mainTitle { font-size: 20px; }
+  .aboutBlock { flex-direction: column; align-items: center; }
+  .aboutText { text-align: left; }
+  .tabBtn { padding: 8px 14px; font-size: 12px; }
+  .memberGrid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
+  .divisionsGrid { grid-template-columns: 1fr; }
+  .groupPhotoActions { flex-direction: column; gap: 6px; }
 }

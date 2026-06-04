@@ -72,7 +72,6 @@ interface TeamPhoto {
   _id: string;
   division: string;
   name: string;
-  position?: string;
   imageUrl: string;
 }
 
@@ -89,16 +88,12 @@ export default function InformasiPage() {
   const [uploadingDiv, setUploadingDiv] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [nameInput, setNameInput] = useState('');
-  const [positionInput, setPositionInput] = useState('');
   const [nameModalDiv, setNameModalDiv] = useState<string | null>(null);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
   const [toastMsg, setToastMsg] = useState('');
   const [videoUrl, setVideoUrl] = useState('');
   const [editingVideo, setEditingVideo] = useState(false);
   const [videoInput, setVideoInput] = useState('');
-  const [editingMemberId, setEditingMemberId] = useState<string | null>(null);
-  const [editMemberName, setEditMemberName] = useState('');
-  const [editMemberPosition, setEditMemberPosition] = useState('');
   const memberInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
   const groupInputRef = useRef<HTMLInputElement>(null);
 
@@ -143,16 +138,12 @@ export default function InformasiPage() {
   const handleFilePicked = (divId: string, file: File) => {
     setPendingFile(file);
     setNameInput(file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' '));
-    setPositionInput('');
     setNameModalDiv(divId);
   };
 
-  // ── Confirm upload after name & position entered ──
+  // ── Confirm upload after name entered ──
   const confirmUpload = async () => {
-    if (!pendingFile || !nameModalDiv || !nameInput.trim()) {
-      showToast('Nama harus diisi.');
-      return;
-    }
+    if (!pendingFile || !nameModalDiv || !nameInput.trim()) return;
     const divId = nameModalDiv;
     setNameModalDiv(null);
     setUploadingDiv(divId);
@@ -162,9 +153,6 @@ export default function InformasiPage() {
       formData.append('file', pendingFile);
       formData.append('division', divId);
       formData.append('name', nameInput.trim());
-      if (positionInput.trim()) {
-        formData.append('position', positionInput.trim());
-      }
 
       const res = await fetch(`${API_BASE}/api/team-photos`, {
         method: 'POST',
@@ -174,6 +162,7 @@ export default function InformasiPage() {
       const json = await res.json();
 
       if (json.success) {
+        // Foto grup hanya 1 — ganti state lama
         if (divId === 'group') {
           setPhotos(prev => [...prev.filter(p => p.division !== 'group'), json.data]);
         } else {
@@ -189,48 +178,6 @@ export default function InformasiPage() {
       setUploadingDiv(null);
       setPendingFile(null);
       setNameInput('');
-      setPositionInput('');
-    }
-  };
-
-  // ── Edit member ──
-  const openEditMember = (photo: TeamPhoto) => {
-    setEditingMemberId(photo._id);
-    setEditMemberName(photo.name);
-    setEditMemberPosition(photo.position || '');
-  };
-
-  const saveEditMember = async (id: string) => {
-    if (!editMemberName.trim()) {
-      showToast('Nama tidak boleh kosong.');
-      return;
-    }
-
-    try {
-      const res = await fetch(`${API_BASE}/api/team-photos/${id}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          name: editMemberName.trim(),
-          position: editMemberPosition.trim(),
-        }),
-      });
-      const json = await res.json();
-
-      if (json.success) {
-        setPhotos(prev =>
-          prev.map(p => (p._id === id ? { ...p, name: editMemberName.trim(), position: editMemberPosition.trim() } : p))
-        );
-        setEditingMemberId(null);
-        showToast('Data anggota berhasil diperbarui!');
-      } else {
-        showToast(json.message ?? 'Update gagal.');
-      }
-    } catch (_) {
-      showToast('Terjadi kesalahan saat update.');
     }
   };
 
@@ -288,27 +235,20 @@ export default function InformasiPage() {
       {/* ── Toast ── */}
       {toastMsg && <div className={styles.toast}>{toastMsg}</div>}
 
-      {/* ── Name & Position Modal ── */}
+      {/* ── Name modal ── */}
       {nameModalDiv && (
         <div className={styles.modalOverlay}>
           <div className={styles.modalBox}>
-            <h3 className={styles.modalTitle}>Upload Anggota</h3>
-            <p className={styles.modalSub}>Masukkan nama dan jabatan anggota.</p>
+            <h3 className={styles.modalTitle}>Nama Anggota</h3>
+            <p className={styles.modalSub}>Masukkan nama yang akan ditampilkan di bawah foto.</p>
             <input
               className={styles.modalInput}
               type="text"
               value={nameInput}
               onChange={e => setNameInput(e.target.value)}
+              onKeyDown={e => e.key === 'Enter' && confirmUpload()}
               placeholder="Nama anggota..."
               autoFocus
-            />
-            <input
-              className={styles.modalInput}
-              type="text"
-              value={positionInput}
-              onChange={e => setPositionInput(e.target.value)}
-              placeholder="Jabatan (opsional)"
-              style={{ marginTop: '10px' }}
             />
             <div className={styles.modalActions}>
               <button
@@ -323,47 +263,6 @@ export default function InformasiPage() {
                 disabled={!nameInput.trim()}
               >
                 Upload
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ── Edit Member Modal ── */}
-      {editingMemberId && (
-        <div className={styles.modalOverlay}>
-          <div className={styles.modalBox}>
-            <h3 className={styles.modalTitle}>Edit Anggota</h3>
-            <p className={styles.modalSub}>Ubah nama dan jabatan anggota.</p>
-            <input
-              className={styles.modalInput}
-              type="text"
-              value={editMemberName}
-              onChange={e => setEditMemberName(e.target.value)}
-              placeholder="Nama anggota..."
-              autoFocus
-            />
-            <input
-              className={styles.modalInput}
-              type="text"
-              value={editMemberPosition}
-              onChange={e => setEditMemberPosition(e.target.value)}
-              placeholder="Jabatan (opsional)"
-              style={{ marginTop: '10px' }}
-            />
-            <div className={styles.modalActions}>
-              <button
-                className={styles.modalCancel}
-                onClick={() => setEditingMemberId(null)}
-              >
-                Batal
-              </button>
-              <button
-                className={styles.modalConfirm}
-                onClick={() => saveEditMember(editingMemberId)}
-                disabled={!editMemberName.trim()}
-              >
-                Simpan
               </button>
             </div>
           </div>
@@ -656,29 +555,17 @@ export default function InformasiPage() {
                             <div className={styles.memberImgWrap}>
                               <img src={p.imageUrl} alt={p.name} className={styles.memberImg} />
                               {isSuperAdmin && (
-                                <div style={{ display: 'flex', gap: '4px', position: 'absolute', top: '6px', right: '6px', zIndex: 10 }}>
-                                  <button
-                                    className={styles.memberDeleteBtn}
-                                    onClick={() => openEditMember(p)}
-                                    disabled={editingMemberId === p._id}
-                                    title="Edit data"
-                                    style={{ width: '28px', height: '28px', background: 'rgba(100, 100, 200, 0.82)' }}
-                                  >
-                                    <IconEdit />
-                                  </button>
-                                  <button
-                                    className={styles.memberDeleteBtn}
-                                    onClick={() => deletePhoto(p._id)}
-                                    disabled={deletingId === p._id}
-                                    title="Hapus foto"
-                                  >
-                                    {deletingId === p._id ? <IconSpinner /> : <IconTrash size={13} />}
-                                  </button>
-                                </div>
+                                <button
+                                  className={styles.memberDeleteBtn}
+                                  onClick={() => deletePhoto(p._id)}
+                                  disabled={deletingId === p._id}
+                                  title="Hapus foto"
+                                >
+                                  {deletingId === p._id ? <IconSpinner /> : <IconTrash size={13} />}
+                                </button>
                               )}
                             </div>
                             <p className={styles.memberName}>{p.name}</p>
-                            {p.position && <p style={{ fontSize: '10px', color: 'rgba(255, 255, 255, 0.5)', margin: '2px 0 0', textAlign: 'center' }}>{p.position}</p>}
                           </div>
                         ))}
 
