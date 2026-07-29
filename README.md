@@ -26,7 +26,7 @@ The system provides several core features, including:
 - Responsive user interface
 
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Frontend
 - React.js
