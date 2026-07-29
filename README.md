@@ -15,7 +15,7 @@ The system provides several core features, including:
 - 👨‍💼 Admin Dashboard
 
 
-## ✨ Features
+## Features
 
 - Secure authentication with NextAuth
 - Student aspiration submission and tracking
@@ -50,15 +50,15 @@ The system provides several core features, including:
 ### Project Management
 - Notion
 
+### Deployment
+- Vercel
+- Railway
+
 ## Team Members
 David Vincent - 535240017
 Karel Felix - 535240020 
 Jessica Winola - 535240026 
 Davin Pratama - 535240027 
 Lyvia Reva Ruganda - 535240028 
-
-### Deployment
-- Vercel
-- Railway
 
 
