@@ -2,11 +2,9 @@
 
 Sistem Informasi DPM FTI UNTAR is a web-based platform developed to integrate various student organization services into a single system. The application aims to improve service efficiency, transparency, and accessibility for students of the Faculty of Information Technology, Universitas Tarumanagara.
 
----
+## About the Project
 
-## 📖 About the Project
-
-Student organization services often operate across multiple platforms, making information difficult to manage and access. This project addresses that issue by integrating essential services into one centralized web application.
+This project was developed as a Capstone Project and Final Semester Project (UAS) for the Software Development course during the fourth semester of the Informatics Engineering program at Universitas Tarumanagara. Student organization services often operate across multiple platforms, making information difficult to manage and access. This project addresses that issue by integrating essential services into one centralized web application.
 
 The system provides several core features, including:
 
@@ -16,7 +14,6 @@ The system provides several core features, including:
 - 🔔 Real-time Notifications
 - 👨‍💼 Admin Dashboard
 
----
 
 ## ✨ Features
 
@@ -28,7 +25,6 @@ The system provides several core features, including:
 - Admin dashboard
 - Responsive user interface
 
----
 
 ## 🛠️ Tech Stack
 
@@ -54,17 +50,15 @@ The system provides several core features, including:
 ### Project Management
 - Notion
 
+## Team Members
+David Vincent - 535240017
+Karel Felix - 535240020 
+Jessica Winola - 535240026 
+Davin Pratama - 535240027 
+Lyvia Reva Ruganda - 535240028 
+
 ### Deployment
 - Vercel
 - Railway
----
 
-## 👥 Team Members
 
-| Name | Student ID |
-|------|------------|
-| David Vincent | 535240017 |
-| Karel Felix | 535240020 |
-| Jessica Winola | 535240026 |
-| Davin Pratama | 535240027 |
-| Lyvia Reva Ruganda | 535240028 |
