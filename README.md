@@ -28,7 +28,7 @@ The system provides several core features, including:
 ## Demo
 https://uas-softdev-kelompok-3.vercel.app/
 
-**Note:** This demo is only accessible to Universitas Tarumanagara (UNTAR) students. Users must sign in using an active UNTAR student email account to access the application. (currently server is on break)
+**Note:** This demo is only accessible to Universitas Tarumanagara (UNTAR) students. Users must sign in using an active UNTAR student email account to access the application. 
 
 
 ## Tech Stack
