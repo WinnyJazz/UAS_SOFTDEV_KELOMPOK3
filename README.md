@@ -14,7 +14,10 @@ The system provides several core features, including:
 - 🔔 Real-time Notifications
 - 👨‍💼 Admin Dashboard
 
-## Demo
+## Demo Video
+https://youtu.be/kaCH6rd-3R0?si=ABrP3-qyrIlzWMRb
+
+## Web URL
 https://uas-softdev-kelompok-3.vercel.app/
 
 **Note:** This demo is only accessible to Universitas Tarumanagara (UNTAR) students. Users must sign in using an active UNTAR student email account to access the application. 
